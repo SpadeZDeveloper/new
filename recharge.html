@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trạm Năng Lượng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="recharge.css">
+</head>
+<body>
+    <audio id="music-phone" src="https://files.catbox.moe/su0ni7.mp3" preload="auto"></audio>
+    <audio id="music-apology" src="https://files.catbox.moe/i75xot.mp3" preload="auto"></audio>
+
+    <div id="main-ui" class="center-content">
+        <h1 class="glow-text">Trạm năng lượng</h1>
+        <button id="btn-start" class="btn-main-glow">Nạp năng lượng</button>
+    </div>
+
+    <div id="confirm-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>Xác nhận nạp năng lượng?</h2>
+            <div class="btn-group">
+                <button id="btn-yes" class="btn-confirm">Xác nhận</button>
+                <button id="btn-no" class="btn-cancel">Không</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="charging-ui" class="center-content hidden">
+        <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGgyZGpoczFjNnNiN2xuZXVjNzY5OGtzcnNxa2pmOTdxcmVndm1oOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/5e25aUTZPcI94uMZgv/giphy.gif" class="bg-gif-scene">
+        <div class="heart-box">
+            <svg class="heart-svg" viewBox="0 0 200 200">
+                <defs>
+                    <clipPath id="heart-clip">
+                        <path d="M100,185 C80,165 20,115 20,75 C20,45 50,30 75,30 C90,30 100,45 100,45 C100,45 110,30 125,30 C150,30 180,45 180,75 C180,115 120,165 100,185 Z" />
+                    </clipPath>
+                </defs>
+                <path d="M100,185 C80,165 20,115 20,75 C20,45 50,30 75,30 C90,30 100,45 100,45 C100,45 110,30 125,30 C150,30 180,45 180,75 C180,115 120,165 100,185 Z" fill="none" stroke="#ff4d4d" stroke-width="3" opacity="0.2"/>
+                <g clip-path="url(#heart-clip)">
+                    <rect id="fill-rect" x="0" y="200" width="200" height="200" fill="#ff0000" />
+                </g>
+            </svg>
+            <div id="charge-percent">0%</div>
+        </div>
+        <p class="status-text">Đang sạc pin trái tim...</p>
+    </div>
+
+    <div id="pc-scene" class="hidden">
+        <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNjA0NHBlcHpkdG5mem96djhzdG5ucm04eXRtcmxhMG1jMTRkYWYwYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LKNqU8ISdR7iw/giphy.gif" class="bg-gif-scene">
+        <div class="pc-container">
+            <div class="monitor">
+                <div class="screen-on">
+                    <div class="mess-header">
+                        <div class="avt"></div>
+                        <div class="mess-info">
+                            <span class="name">bnq</span>
+                            <span class="status">Đang hoạt động</span>
+                        </div>
+                    </div>
+                    <div class="chat-box" id="chat-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="apology-page" class="hidden">
+        <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExczJ5dHZreGlqMWM0OG15OW9oNW96Yjdtb3VpeXIwYTFwamw5cDNlbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KxbHmvL3MGcctzlfdX/giphy.gif" class="bg-gif-scene">
+        <div class="apology-content">
+            <div id="apology-messages"></div>
+            <div id="final-gift" class="hidden">
+                <img src="https://img.upanh.moe/v6zc4V93/4f775190229395b7b8da181db5177661-jpg.jpg" class="flower-img">
+                <p class="love-quote">Tha lỗi cho tớ nhé</p>
+                
+                <div id="final-choice">
+                    <p class="choice-title">Như hết giận tớ rồi đúng hông? 🥺</p>
+                    <div class="choice-btns">
+                        <button id="btn-da" class="btn-choice">Dạ</button>
+                        <button id="btn-khong" class="btn-choice">Hông 🙄</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="horror-screen" class="horror-container hidden">
+        <div id="error-field"></div>
+        <div class="blood-mask"></div>
+        <div class="horror-msg-box">
+            <h2 id="horror-status"></h2>
+            <button id="retry-btn" class="horror-retry hidden">Quay lại</button>
+        </div>
+    </div>
+
+    <script src="recharge.js"></script>
+</body>
+</html>

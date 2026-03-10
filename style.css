@@ -1,0 +1,134 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #1a1a1a;
+    overflow: hidden;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 250px;
+    background-color: #000;
+    border-bottom: 4px solid #fff;
+    overflow: hidden;
+}
+
+#score {
+    position: absolute;
+    top: 15px; 
+    right: 20px;
+    color: #fff; 
+    font-size: 18px; 
+    font-weight: bold;
+    z-index: 20;
+}
+
+#dino {
+    position: absolute;
+    bottom: 0;
+    left: 60px;
+    width: 60px;
+    height: 70px;
+    z-index: 15;
+}
+
+.dino-body { 
+    width: 60px; 
+    height: 55px; 
+}
+
+.legs {
+    display: flex;
+    justify-content: space-around;
+    width: 40px;
+    margin: -5px auto 0;
+}
+
+.leg {
+    width: 8px;
+    height: 12px;
+    background-color: #fff;
+}
+
+@keyframes run {
+    0%, 100% { height: 12px; transform: translateY(0); }
+    50% { height: 6px; transform: translateY(-4px); }
+}
+
+.left-leg { animation: run 0.2s infinite; }
+.right-leg { animation: run 0.2s infinite reverse; }
+
+.jumping .leg { 
+    animation: none; 
+    height: 12px; 
+}
+
+#princess {
+    position: absolute;
+    bottom: 0;
+    left: 850px;
+    width: 60px;
+    height: 60px;
+    z-index: 10;
+}
+
+.name {
+    display: block;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+
+svg { 
+    width: 100%; 
+    height: 100%; 
+}
+
+.cactus {
+    position: absolute;
+    bottom: 0;
+    width: 30px;
+    height: 50px;
+    background-color: #fff;
+    z-index: 5;
+    clip-path: polygon(40% 0, 60% 0, 60% 100%, 40% 100%, 40% 70%, 10% 70%, 10% 40%, 40% 40%, 60% 30%, 90% 30%, 90% 60%, 60% 60%);
+}
+
+#message {
+    position: absolute;
+    top: 40%; 
+    width: 100%;
+    text-align: center; 
+    color: #fff;
+    font-size: 30px; 
+    font-weight: bold;
+    display: none;
+    z-index: 30;
+}
+
+#loading-screen {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background-color: #000;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+#loading-text { 
+    color: #fff; 
+    font-size: 40px; 
+    font-weight: bold; 
+}

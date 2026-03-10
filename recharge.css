@@ -1,0 +1,266 @@
+/* --- ĐỒNG BỘ TOÀN BỘ FONT ITIM THEO MẪU --- */
+* { 
+    margin: 0; padding: 0; box-sizing: border-box; 
+    font-family: 'Itim', cursive !important; 
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* --- TỐI ƯU HÓA NỀN GIF BAO BỌC TOÀN BỘ --- */
+.bg-gif-scene {
+    position: fixed; 
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    object-fit: cover; 
+    z-index: -1;         
+    opacity: 0.45;      
+    pointer-events: none; 
+}
+
+.center-content {
+    display: flex; flex-direction: column; justify-content: center; align-items: center; 
+    height: 100vh; width: 100vw;
+    position: relative; 
+}
+
+.glow-text {
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(46, 204, 113, 0.6), 
+                 0 0 20px rgba(46, 204, 113, 0.4); 
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.btn-main-glow {
+    padding: 12px 35px; font-size: 1.5rem; background: rgba(0, 0, 0, 0.4); 
+    color: #fff; border: 2px solid rgba(46, 204, 113, 0.5); border-radius: 50px; 
+    cursor: pointer; box-shadow: 0 0 15px rgba(46, 204, 113, 0.3); transition: 0.3s;
+    backdrop-filter: blur(5px);
+}
+
+.btn-main-glow:hover { transform: scale(1.1); background: rgba(46, 204, 113, 0.2); }
+
+/* --- GIAO DIỆN ĐIỆN THOẠI (SMARTPHONE PREMIUM EDITION) --- */
+#pc-scene {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, #1a1a1a, #000);
+    display: flex; justify-content: center; align-items: center; z-index: 50;
+}
+
+#pc-scene.fade-out {
+    opacity: 0;
+    transition: 1.5s ease;
+    pointer-events: none;
+}
+
+.pc-container { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; width: 100%; }
+
+.monitor {
+    width: 330px;
+    height: 620px;
+    background: #050505; 
+    border: 8px solid #1f1f1f; 
+    border-radius: 55px; 
+    box-shadow: 0 0 60px rgba(0,0,0,1), 0 0 20px rgba(255,255,255,0.05);
+    overflow: hidden;
+    position: relative;
+    padding: 8px;
+    transition: all 0.4s ease;
+}
+
+/* --- THÊM: ĐIỀU CHỈNH KÍCH THƯỚC TRÊN ĐIỆN THOẠI --- */
+@media (max-width: 500px) {
+    .monitor {
+        width: 100vw;
+        height: 100vh;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+    }
+    .screen-on {
+        border-radius: 0 !important;
+    }
+    .mess-header {
+        padding-top: 50px !important; /* Tránh bị che bởi camera trước */
+    }
+    .glow-text {
+        font-size: 2.2rem;
+        padding: 0 20px;
+    }
+    .apology-content {
+        width: 95% !important;
+        padding: 25px 15px !important;
+    }
+}
+
+.monitor::after {
+    content: "";
+    position: absolute; top: 22px; left: 50%;
+    transform: translateX(-50%);
+    width: 70px; height: 6px;
+    background: #111; border-radius: 10px;
+    box-shadow: inset 0 0 4px #000;
+}
+
+.screen-on { 
+    width: 100%; height: 100%; 
+    background: #000; 
+    border-radius: 45px;
+    display: flex; flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.mess-header { 
+    background: rgba(15, 15, 15, 0.95); 
+    padding: 40px 18px 15px 18px;
+    display: flex; align-items: center; gap: 12px; 
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    backdrop-filter: blur(15px);
+}
+
+.avt { 
+    width: 40px; height: 40px; border-radius: 50%; 
+    background: url('https://img.upanh.moe/4rCG1tm/340d0a8eb7896e54a5d25a7f3faa05f3-jpg.jpg') center/cover; 
+    border: 1.5px solid #222;
+}
+
+.mess-info .name { color: #fff; font-weight: bold; font-size: 0.95rem; display: block; }
+.mess-info .status { color: #2ecc71; font-size: 0.7rem; text-shadow: 0 0 5px #2ecc71; }
+
+.chat-box { 
+    flex: 1; padding: 20px 15px; display: flex; flex-direction: column; 
+    gap: 12px; overflow-y: auto;
+    background: linear-gradient(to bottom, #000, #050505);
+    scrollbar-width: none;
+}
+
+.bubble { 
+    max-width: 85%; padding: 10px 16px; border-radius: 22px; 
+    font-size: 0.9rem; opacity: 0; 
+    transform: scale(0.4) translateY(30px);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    line-height: 1.5;
+}
+
+.bubble.show { opacity: 1; transform: scale(1) translateY(0); }
+
+.bnq-msg { align-self: flex-start; background: #1c1c1e; color: #f1f1f1; border-bottom-left-radius: 5px; }
+.me-msg { align-self: flex-end; background: linear-gradient(135deg, #0084ff, #00a2ff); color: #fff; border-bottom-right-radius: 5px; }
+
+/* --- TRANG XIN LỖI (CẬP NHẬT KHUNG TRONG SUỐT) --- */
+#apology-page {
+    position: fixed; inset: 0;
+    display: flex; justify-content: center; align-items: center;
+    background: linear-gradient(135deg, #000 0%, #1a0a1a 100%); 
+    z-index: 999;
+}
+
+.apology-content {
+    position: relative; z-index: 1000;
+    display: flex; flex-direction: column;
+    justify-content: flex-start; align-items: center;
+    text-align: center; 
+    width: 90%; max-width: 500px;
+    max-height: 85vh;
+    padding: 40px 30px;
+    background: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(8px); 
+    border-radius: 30px;
+    border: 1px solid rgba(255, 182, 193, 0.2); 
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.apology-title {
+    font-size: 2.2rem;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.apology-text {
+    font-size: 1.15rem; color: #fff0f5;
+    opacity: 0; transition: opacity 0.5s ease;
+    line-height: 1.7; text-align: center;
+}
+
+.apology-text.show { opacity: 1; }
+
+#final-gift { 
+    margin-top: 10px; opacity: 0; transform: translateY(30px);
+    transition: 1.5s ease-in-out;
+    display: flex; flex-direction: column; align-items: center;
+    width: 100%;
+}
+
+#final-gift.show { opacity: 1; transform: translateY(0); }
+
+.flower-img {
+    width: 100%; max-width: 320px;
+    aspect-ratio: 4/3; object-fit: cover;
+    border-radius: 20px; border: 4px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.love-quote {
+    font-style: italic; color: #ffb6c1;
+    font-size: 1.1rem; line-height: 1.5;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    padding-bottom: 20px;
+}
+
+#final-choice {
+    margin-top: 20px; display: none;
+    flex-direction: column; gap: 15px; align-items: center;
+    animation: fadeIn 1s ease;
+}
+
+#final-choice.active { display: flex !important; }
+
+.choice-title { font-size: 1.4rem; color: #ffb6c1; margin-bottom: 10px; }
+.choice-btns { display: flex; gap: 20px; }
+
+.btn-choice {
+    padding: 10px 30px; font-size: 1.2rem; border-radius: 15px;
+    border: none; cursor: pointer; transition: 0.3s;
+}
+
+#btn-da { background: #ff69b4; color: white; box-shadow: 0 0 15px rgba(255, 105, 180, 0.5); }
+#btn-khong { background: #444; color: #aaa; }
+
+/* --- CÁC PHẦN CÒN LẠI --- */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 100; }
+.modal-box { background: rgba(10, 10, 10, 0.98); padding: 2.5rem 2rem; border: 2px solid rgba(46, 204, 113, 0.5); border-radius: 25px; text-align: center; width: 90%; max-width: 380px; box-shadow: 0 0 40px rgba(46, 204, 113, 0.2); }
+.modal-box h2 { font-size: 1.6rem; color: #fff; margin-bottom: 2rem; }
+.btn-group { display: flex; gap: 20px; justify-content: center; }
+.btn-confirm { background: #ffffff; color: #000; padding: 12px 25px; border: none; font-weight: bold; font-size: 1.1rem; border-radius: 12px; cursor: pointer; flex: 1; }
+.btn-cancel { background: #1a1a1a; color: #777; padding: 12px 25px; border: 1px solid #333; border-radius: 12px; cursor: pointer; font-size: 1.1rem; flex: 1; }
+
+.horror-container { position: fixed; inset: 0; z-index: 200; background: #000; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+.error-bg-text { position: absolute; inset: 0; font-family: 'Courier New', monospace !important; font-size: 1rem; color: rgba(255, 0, 0, 0.4); white-space: pre-wrap; word-break: break-all; pointer-events: none; line-height: 1.2; padding: 5px; z-index: 210; animation: glitch-color 0.15s infinite; }
+.horror-msg-box { position: relative; text-align: center; z-index: 300; width: 90%; max-width: 450px; padding: 50px 25px; background: rgba(10, 0, 0, 0.95); border: 3px solid #ff0000; border-radius: 20px; backdrop-filter: blur(15px); box-shadow: 0 0 80px rgba(255, 0, 0, 0.5); animation: critical-shake 0.4s infinite; }
+#horror-status { font-size: 1.8rem; color: #ff3333; margin-bottom: 35px; text-transform: uppercase; font-weight: bold; letter-spacing: 2px; text-shadow: 0 0 20px rgba(255, 0, 0, 0.8); }
+.horror-retry { background: #ff0000; color: #fff; border: none; padding: 18px 45px; font-size: 1.4rem; cursor: pointer; border-radius: 12px; font-weight: bold; transition: 0.2s; box-shadow: 0 0 30px rgba(255, 0, 0, 0.4); text-transform: uppercase; }
+.horror-retry:hover { background: #fff; color: #ff0000; transform: scale(1.1); }
+
+.heart-box { position: relative; width: 190px; height: 190px; }
+.heart-svg { width: 100%; height: 100%; filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8)); animation: pulse 2s infinite ease-in-out; }
+#charge-percent { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.2rem; color: #fff; z-index: 10; font-weight: bold; }
+
+@keyframes critical-shake { 0% { transform: translate(2px, 2px) rotate(0deg); } 20% { transform: translate(-3px, -2px) rotate(-1deg); } 40% { transform: translate(-1px, 3px) rotate(1deg); } 60% { transform: translate(3px, 1px) rotate(-1deg); } 80% { transform: translate(-2px, -3px) rotate(1deg); } 100% { transform: translate(1px, 2px) rotate(0deg); } }
+@keyframes glitch-color { 0% { opacity: 0.3; color: #ff0000; } 50% { opacity: 0.6; color: #880000; } 100% { opacity: 0.3; color: #ff0000; } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.hidden { display: none !important; }
